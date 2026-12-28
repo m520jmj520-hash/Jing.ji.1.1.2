@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115年財金系經濟學期末考練習系統</title>
+  <style>
+    :root {
+      --bg:#0f172a; --card:#1e293b; --card2:#0f172a; --border:#334155;
+      --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --accent2:#0284c7;
+      --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { position:sticky; top:0; z-index:20; background:#0b1120; border-bottom:1px solid var(--border); padding:12px 16px; }
+    .h-wrap { max-width:900px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; }
+    h1 { margin:0; font-size:1.05rem; color:var(--accent); }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; font-size:.84rem; }
+    .pill { background:var(--card); border:1px solid var(--border); border-radius:999px; padding:4px 12px; }
+    .wrap { max-width:900px; margin:16px auto; padding:0 14px 60px; }
+    .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    button, select { font:inherit; font-size:.9rem; color:var(--text); background:var(--card); border:1px solid var(--border); border-radius:8px; padding:8px 12px; cursor:pointer; }
+    button.primary, button.active { background:var(--accent2); border-color:var(--accent); font-weight:600; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+    .meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:.85rem; margin-bottom:10px; }
+    .stem { font-size:1.08rem; font-weight:600; margin-bottom:12px; white-space:pre-line; }
+    .tbl-box { background:#fff; color:#0f172a; border-radius:8px; padding:10px; margin:10px 0 14px; overflow-x:auto; }
+    .tbl-box table { width:100%; border-collapse:collapse; text-align:center; font-size:.9rem; }
+    .tbl-box th, .tbl-box td { border:1px solid #94a3b8; padding:5px 8px; }
+    .opts { display:grid; gap:9px; }
+    .opt { width:100%; text-align:left; background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+    .opt.sel { border-color:var(--accent); }
+    .opt.ok { border-color:var(--ok); background:rgba(34,197,94,.18); }
+    .opt.bad { border-color:var(--bad); background:rgba(239,68,68,.18); }
+    .exp { display:none; margin-top:14px; padding:13px 15px; border-radius:10px; background:#0b1120; border:1px solid var(--border); }
+    .exp.show { display:block; }
+    .exp.ok { border-color:var(--ok); }
+    .exp.bad { border-color:var(--bad); }
+    .ok-t { color:var(--ok); font-weight:700; }
+    .bad-t { color:var(--bad); font-weight:700; }
+    .orig { display:none; margin-bottom:12px; padding:10px 12px; border-left:3px solid var(--warn); background:#0b1120; border-radius:6px; font-size:.88rem; white-space:pre-line; }
+    .orig.show { display:block; }
+    .bottom-nav { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; margin-top:18px; padding-top:14px; border-top:1px solid var(--border); }
+    .jump-group { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    table.ht { width:100%; border-collapse:collapse; font-size:.88rem; }
+    table.ht th, table.ht td { border-bottom:1px solid var(--border); padding:8px; text-align:left; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="h-wrap">
+    <h1>115年財金系經濟學期末考刷題</h1>
+    <div class="pills">
+      <div class="pill">登入：<strong id="loginCnt">1</strong> 次</div>
+      <div class="pill">得分：<strong id="scoreVal">0</strong> / 670（及格 469）</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="bar">
+    <button id="mPractice" class="active" onclick="setMode('practice')">練習模式</button>
+    <button id="mExam" onclick="setMode('exam')">模擬考模式</button>
+    <button id="mHist" onclick="setMode('history')">成績紀錄</button>
+    <button class="primary" onclick="submitScore()">交卷存分數</button>
+    <button onclick="resetQuiz()">重練</button>
+  </div>
+
+  <div id="quizBox"></div>
+  <div id="histBox" style="display:none;"></div>
+</div>
+
+<script>
+const RAW = [
+  { id:1, orig:1, stem:"在完全競爭市場的短期均衡下，對任一廠商而言：", original:"1. (A) 在完全競爭市場的短期均衡下，對任一廠商而言 A) 邊際收益等於短期邊際成本 B) 平均收益等於短期平均成本 C) 邊際收益等於短期總成本 D) 平均收益等於短期平均變動成本", options:["A) 邊際收益等於短期邊際成本","B) 平均收益等於短期平均成本","C) 邊際收益等於短期總成本","D) 平均收益等於短期平均變動成本"], ans:0, exp:"完全競爭廠商是價格接受者，短期最大利潤條件是 MR = SMC。" },
+  { id:2, orig:2, stem:"假設小扁開了一家「扁帽工廠」，且其為完全競爭廠商，則下列敘述何者正確？", original:"2. (C) 假設小扁開了一家「扁帽工廠」，且其為完全競爭廠商，則下列敘述何者正確？ A) 市場需求曲線是水平線 B) 小扁「扁帽工廠」的邊際收益線為負斜率的 C) 市場需求曲線為負斜率的 D) 小扁「扁帽工廠」的邊際收益線在平均收益線的下方", options:["A) 市場需求曲線是水平線","B) 小扁「扁帽工廠」的邊際收益線為負斜率的","C) 市場需求曲線為負斜率的","D) 小扁「扁帽工廠」的邊際收益線在平均收益線的下方"], ans:2, exp:"單一廠商需求線水平，但整個產業需求線仍向下傾斜（負斜率）。" },
+  { id:3, orig:3, stem:"假設「舒服牌衛生紙」為一完全競爭廠商，總成本如下表。若市場價格為 $20，生產幾單位利潤最高？", original:"3. (B) 假設「舒服牌衛生紙」為一完全競爭廠商，其總成本的資料顯示在下表中。若市場價格為 $20，試問「舒服牌衛生紙」必須生產幾單位才會使其利潤最高？ A) 3單位 B) 6單位 C) 5單位 D) 2單位", tableHtml:"<table><tr><th>產出</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><th>總成本</th><td>$35</td><td>$60</td><td>$70</td><td>$85</td><td>$90</td><td>$105</td><td>$140</td></tr></table>", options:["A) 3 單位","B) 6 單位","C) 5 單位","D) 2 單位"], ans:1, exp:"P=$20 時 Q=6 利潤最高（TR=120、TC=105、π=15）；Q=7 時 MC=35＞20 不划算。" },
+  { id:4, orig:4, stem:"下列有關完全競爭市場長期均衡的敘述何者正確？", original:"4. (B) 下列有關完全競爭市場長期均衡的敘述何者正確？ A) 廠商賺得正的經濟利潤 B) 廠商生產在 LAC 最低點 C) 價格大於 LMC D) 廠商賺得負的經濟利潤", options:["A) 廠商賺得正的經濟利潤","B) 廠商生產在 LAC 最低點","C) 價格大於 LMC","D) 廠商賺得負的經濟利潤"], ans:1, exp:"長期自由進出使經濟利潤歸零，廠商停在 LAC 最低點（P=LMC=LAC）。" },
+  { id:5, orig:5, stem:"台灣豬肉市場為完全競爭且長期供給正斜率。因口蹄疫使需求下降，長期均衡調整為何？", original:"5. (C) 假設台灣的豬肉市場為完全競爭產業，其產業之長期供給曲線為正斜率。今因口蹄疫導致需求下降... A) 總產量不變，價格增加，廠商數減少 B) 總產量不變，價格不變，廠商數減少 C) 總產量下降，價格下降，廠商數減少 D) 總產量下降，價格不變，廠商數減少", options:["A) 總產量不變，價格增加，廠商數減少","B) 總產量不變，價格不變，廠商數減少","C) 總產量下降，價格下降，廠商數減少","D) 總產量下降，價格不變，廠商數減少"], ans:2, exp:"正斜率長期供給下需求減少，價格與總產量皆跌，廠商數減少。" },
+  { id:6, orig:7, stem:"100 家完全競爭泡沫紅茶店，每家 MC=2q+5，短期能經營下去的市價要高於多少？", original:"7. (D) ...每家的短期邊際成本線均為 MC=2q+5，要使這些泡沫紅茶店在短期能夠經營下去，市場價格要高於多少？ A) $3 B) $4 C) $2 D) $5", options:["A) $3","B) $4","C) $2","D) $5"], ans:3, exp:"短期歇業點看 AVC 最低點；MC=2q+5 在 q=0 時為 5，故市價須高於 $5。" },
+  { id:7, orig:16, stem:"關於獨占廠商的供給行為，下列敘述何者正確？", original:"16. (D) 關於獨占廠商的供給行為，下列敘述何者正確? ... D.獨占廠商沒有供給曲線", options:["A) MC 高於 ATC 的部分","B) MC 高於 AVC 的部分","C) ATC 的上升部分","D) 獨占廠商沒有供給曲線"], ans:3, exp:"獨占廠商同時決定價與量，沒有固定的價量對應，所以沒有供給曲線。" },
+  { id:8, orig:49, stem:"祝安全航空與非德高航空雙佔，報酬矩陣（左下：非德高／右上：祝安全）如下，優勢策略為何？", original:"49. (D) ...試問下列有關兩家航空公司優勢策略之敘述何者正確？ ... D) 兩家皆無優勢策略", tableHtml:"<table><tr><th>非＼祝</th><th>勾結</th><th>不勾結</th></tr><tr><th>勾結</th><td>-50 / 200</td><td>-50 / 150</td></tr><tr><th>不勾結</th><td>150 / 0</td><td>0 / 0</td></tr></table>", options:["A) 非德高優勢為勾結","B) 祝安全優勢為不勾結","C) 兩家優勢皆為不勾結","D) 兩家皆無優勢策略"], ans:3, exp:"最佳反應會隨對手選擇改變，因此兩家都沒有優勢策略。" },
+  { id:9, orig:65, stem:"關於「所得不均」的衡量方式，下列何者敘述是錯的？", original:"65. (C) ...C) 吉尼係數越接近 1 代表所得分配越平均。", options:["A) 高 20% 與低 20% 家庭平均所得比","B) 吉尼係數","C) 吉尼係數越接近 1 代表所得分配越平均","D) 羅倫茲曲線越接近 45 度線越平均"], ans:2, exp:"吉尼係數越接近 1 代表越不平均，0 才是完全平均。" },
+  { id:10, orig:80, stem:"對甲、乙二人，若使甲效用增加必然使乙效用減少，此情形謂之？", original:"80. (A) ...A) 柏瑞圖最適境界 B) 柏瑞圖效用交換 C) 柏瑞圖改善 D) 柏瑞圖理想國", options:["A) 柏瑞圖最適境界","B) 柏瑞圖效用交換","C) 柏瑞圖改善","D) 柏瑞圖理想國"], ans:0, exp:"已無法在不損及他人下提升效用，即柏瑞圖最適。" }
+];
+
+// 去重
+const QUESTIONS = RAW.filter((q, i, arr) => arr.findIndex(x => x.stem === q.stem) === i);
+const TOTAL_BASE = 134, PTS = 5, FULL = 670, PASS = 469;
+
+let mode = "practice", idx = 0, answers = {}, submitted = false;
+
+const loginCnt = (parseInt(localStorage.getItem("econ_q_login") || "0", 10) + 1);
+localStorage.setItem("econ_q_login", String(loginCnt));
+document.getElementById("loginCnt").textContent = loginCnt;
+
+function scoreInfo() {
+  let c = 0;
+  QUESTIONS.forEach(q => { if (answers[q.id] === q.ans) c++; });
+  return { c, s: Math.min(FULL, c * PTS) };
+}
+
+function updateTop() {
+  const { s } = scoreInfo();
+  document.getElementById("scoreVal").textContent = (mode === "exam" && !submitted) ? "測驗中" : s;
+}
+
+function setMode(m) {
+  mode = m;
+  ["mPractice","mExam","mHist"].forEach(id => document.getElementById(id).classList.remove("active"));
+  if (m === "practice") document.getElementById("mPractice").classList.add("active");
+  if (m === "exam") document.getElementById("mExam").classList.add("active");
+  if (m === "history") document.getElementById("mHist").classList.add("active");
+  document.getElementById("quizBox").style.display = m === "history" ? "none" : "block";
+  document.getElementById("histBox").style.display = m === "history" ? "block" : "none";
+  if (m === "history") renderHist(); else renderQ();
+  updateTop();
+}
+
+function pick(qid, o) {
+  answers[qid] = o;
+  renderQ();
+  updateTop();
+}
+
+function toggleOrig(qid) {
+  const el = document.getElementById("orig-" + qid);
+  if (el) el.classList.toggle("show");
+}
+
+function jumpTo(val) {
+  const n = parseInt(val, 10);
+  if (!isNaN(n) && n >= 0 && n < QUESTIONS.length) { idx = n; renderQ(); }
+}
+
+function renderQ() {
+  const q = QUESTIONS[idx];
+  const chosen = answers[q.id];
+  const showExp = (mode === "practice" && chosen !== undefined) || (mode === "exam" && submitted);
+  const isOk = chosen === q.ans;
+
+  const opts = q.options.map((t, i) => {
+    let cls = "opt";
+    if (chosen === i) cls += " sel";
+    if (showExp) {
+      if (i === q.ans) cls += " ok";
+      else if (chosen === i) cls += " bad";
+    }
+    return `<button class="${cls}" onclick="pick(${q.id},${i})">${t}</button>`;
+  }).join("");
+
+  const expCls = showExp ? ("exp show " + (isOk ? "ok" : "bad")) : "exp";
+  const status = chosen === undefined ? "" : (isOk ? `<span class="ok-t">✓ 答對</span>` : `<span class="bad-t">✕ 答錯</span>`);
+
+  const jumpOpts = QUESTIONS.map((item, i) =>
+    `<option value="${i}" ${i === idx ? "selected" : ""}>第 ${i + 1} 題（原#${item.orig}）</option>`
+  ).join("");
+
+  document.getElementById("quizBox").innerHTML = `
+    <div class="card">
+      <div class="meta">
+        <span>第 ${idx + 1} / ${QUESTIONS.length} 題（原題號 #${q.orig}・5分）</span>
+        <button onclick="toggleOrig(${q.id})">顯示原文</button>
+      </div>
+      <div class="stem">${q.stem}</div>
+      <div id="orig-${q.id}" class="orig">${q.original}</div>
+      ${q.tableHtml ? `<div class="tbl-box">${q.tableHtml}</div>` : ""}
+      <div class="opts">${opts}</div>
+      <div class="${expCls}">
+        <div>${status} 正確答案：<strong>${q.options[q.ans]}</strong></div>
+        <div style="margin-top:6px;">詳解：${q.exp}</div>
+      </div>
+      <div class="bottom-nav">
+        <button onclick="jumpTo(${idx - 1})" ${idx === 0 ? "disabled" : ""}>← 上一題</button>
+        <div class="jump-group">
+          <span>跳至：</span>
+          <select onchange="jumpTo(this.value)">${jumpOpts}</select>
+        </div>
+        <button class="primary" onclick="jumpTo(${idx + 1})" ${idx === QUESTIONS.length - 1 ? "disabled" : ""}>下一題 →</button>
+      </div>
+    </div>
+  `;
+}
+
+function submitScore() {
+  submitted = true;
+  const { c, s } = scoreInfo();
+  const pass = s >= PASS;
+  const hist = JSON.parse(localStorage.getItem("econ_q_hist") || "[]");
+  hist.unshift({ time: new Date().toLocaleString("zh-TW"), s, c, pass });
+  localStorage.setItem("econ_q_hist", JSON.stringify(hist));
+  renderQ(); updateTop();
+  alert(`得分：${s} / ${FULL}（答對 ${c} 題）｜${pass ? "及格 (≥469)" : "未及格 (<469)"}`);
+}
+
+function renderHist() {
+  const hist = JSON.parse(localStorage.getItem("econ_q_hist") || "[]");
+  if (!hist.length) {
+    document.getElementById("histBox").innerHTML = `<div class="card">累計登入 ${loginCnt} 次，尚無交卷紀錄。</div>`;
+    return;
+  }
+  const rows = hist.map((r, i) => `<tr><td>#${hist.length-i}</td><td>${r.time}</td><td>${r.s}/670</td><td>${r.c} 題</td><td class="${r.pass?"ok-t":"bad-t"}">${r.pass?"及格":"未及格"}</td></tr>`).join("");
+  document.getElementById("histBox").innerHTML = `<div class="card"><h3>登入 ${loginCnt} 次｜成績紀錄</h3><table class="ht"><thead><tr><th>次</th><th>時間</th><th>分數</th><th>答對</th><th>判定</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function resetQuiz() { answers = {}; submitted = false; idx = 0; renderQ(); updateTop(); }
+
+renderQ();
+updateTop();
+</script>
+</body>
+</html>
