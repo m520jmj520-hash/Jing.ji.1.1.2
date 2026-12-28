@@ -1,44 +1,39 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>115經濟學刷題</title>
-  <style>
-    body{margin:0;font-family:sans-serif;background:#0f172a;color:#f8fafc;padding:12px 12px 80px}
-    header{position:sticky;top:0;z-index:20;background:#0b1120;padding:10px;border-bottom:1px solid #334155;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-    .bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-    button,select,input{font:inherit;color:#f8fafc;background:#1e293b;border:1px solid #334155;border-radius:8px;padding:7px 11px;cursor:pointer}
-    .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:12px}
-    .stem{font-weight:700;margin-bottom:10px}
-    .orig{display:none;background:#0b1120;border-left:3px solid #f59e0b;padding:8px 10px;margin-bottom:10px;font-size:.86rem}
-    .orig.show{display:block}
-    .opts{display:grid;gap:7px}
-    .opt{width:100%;text-align:left;background:#0b1120}
-    .opt.ok{border-color:#22c55e;background:rgba(34,197,94,.2)}
-    .opt.bad{border-color:#ef4444;background:rgba(239,68,68,.2)}
-    .exp{display:none;margin-top:10px;padding:10px;border-radius:8px;background:#0b1120;border:1px solid #334155;font-size:.9rem}
-    .exp.show{display:block}
-    .ok-t{color:#22c55e;font-weight:700}
-    .bad-t{color:#ef4444;font-weight:700}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>115經濟學刷題</title>
+<style>
+body{margin:0;background:#0f172a;color:#f8fafc;font-family:sans-serif;padding:12px 12px 80px}
+header{position:sticky;top:0;z-index:9;background:#020617;border-bottom:1px solid #334155;padding:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button,select,input{font:inherit;color:#f8fafc;background:#1e293b;border:1px solid #334155;border-radius:8px;padding:7px 10px;cursor:pointer}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:12px}
+.stem{font-weight:700;margin:8px 0 10px}
+.orig{display:none;background:#020617;border-left:3px solid #f59e0b;padding:8px 10px;margin-bottom:10px;font-size:.86rem}
+.orig.show{display:block}
+.opts{display:grid;gap:7px}
+.opt{width:100%;text-align:left;background:#020617}
+.opt.ok{border-color:#22c55e;background:rgba(34,197,94,.22)}
+.opt.bad{border-color:#ef4444;background:rgba(239,68,68,.22)}
+.exp{display:none;margin-top:10px;padding:10px;border-radius:8px;background:#020617;border:1px solid #334155;font-size:.9rem}
+.exp.show{display:block}
+.ok-t{color:#22c55e;font-weight:700}.bad-t{color:#ef4444;font-weight:700}
+</style>
 </head>
 <body>
 <header>
-  <div>115經濟學全題庫</div>
-  <div>登入 <strong id="lc">1</strong> 次｜已答 <strong id="ac">0</strong>｜得分 <strong id="sc">0</strong>/670（及格469）</div>
+  <div>115經濟學刷題</div>
+  <div>登入 <b id="lc">1</b>｜已答 <b id="ac">0</b>｜得分 <b id="sc">0</b>/670（及格469）</div>
 </header>
 <div class="bar">
   <select id="topSel" onchange="flt()">
-    <option value="ALL">全部</option>
-    <option value="WRONG">只看錯題</option>
-    <option value="完全競爭">完全競爭</option>
-    <option value="獨占">獨占</option>
-    <option value="賽局">賽局</option>
-    <option value="要素">要素</option>
-    <option value="福利">福利</option>
+    <option value="ALL">全部</option><option value="WRONG">只看錯題</option>
+    <option value="完全競爭">完全競爭</option><option value="獨占">獨占</option>
+    <option value="賽局">賽局</option><option value="要素">要素</option><option value="福利">福利</option>
   </select>
-  <input id="kw" placeholder="搜尋..." oninput="flt()" />
+  <input id="kw" placeholder="搜尋..." oninput="flt()">
   <button onclick="saveHist()">交卷存分</button>
   <button onclick="showHist()">紀錄</button>
   <button onclick="resetAll()">重練</button>
@@ -47,42 +42,38 @@
 <div id="list"></div>
 <script>
 const Q=[
-  {id:1,n:1,t:"完全競爭",s:"在完全競爭市場的短期均衡下，對任一廠商而言：",o:["A) 邊際收益等於短期邊際成本","B) 平均收益等於短期平均成本","C) 邊際收益等於短期總成本","D) 平均收益等於短期平均變動成本"],a:0,e:"完全競爭廠商是價格接受者，短期最大利潤條件為 MR=SMC。"},
-  {id:2,n:2,t:"完全競爭",s:"假設小扁開了一家「扁帽工廠」且為完全競爭廠商，下列何者正確？",o:["A) 市場需求曲線是水平線","B) 廠商邊際收益線為負斜率","C) 市場需求曲線為負斜率","D) 邊際收益線在平均收益線下方"],a:2,e:"單一廠商需求水平，但整個產業需求曲線仍向下傾斜。"},
-  {id:3,n:3,t:"完全競爭",s:"舒服牌衛生紙總成本：Q1=35, Q2=60, Q3=70, Q4=85, Q5=90, Q6=105, Q7=140。P=$20 時生產幾單位利潤最高？",o:["A) 3單位","B) 6單位","C) 5單位","D) 2單位"],a:1,e:"Q=6 時 TR=120、TC=105、利潤=15；Q=7 時 MC=35>20 不划算。"},
-  {id:4,n:4,t:"完全競爭",s:"完全競爭市場長期均衡下，下列何者正確？",o:["A) 賺得正經濟利潤","B) 生產在 LAC 最低點","C) P>LMC","D) 賺得負經濟利潤"],a:1,e:"自由進出使長期經濟利潤為 0，停在 LAC 最低點。"},
-  {id:5,n:5,t:"完全競爭",s:"台灣豬肉市場長期供給正斜率，因口蹄疫需求下降，長期調整為何？",o:["A) 產量不變、價漲、家數減","B) 產量不變、價不變、家數減","C) 產量降、價降、家數減","D) 產量降、價不變、家數減"],a:2,e:"正斜率長期供給下需求減少，價、量、廠商數皆下降。"},
-  {id:6,n:7,t:"完全競爭",s:"100家泡沫紅茶店 MC=2q+5，短期能經營下去的價格要高於多少？",o:["A) $3","B) $4","C) $2","D) $5"],a:3,e:"歇業點看 AVC 最低點，q=0 時 MC=5，故 P 須高於 $5。"},
-  {id:7,n:8,t:"完全競爭",s:"完全競爭廠商邊際收益敘述何者為非？",o:["A) 為負斜率線","B) 等於市場價格","C) 為水平線","D) 等於平均收益"],a:0,e:"完全競爭面對水平需求線，MR 也是水平線。"},
-  {id:8,n:9,t:"完全競爭",s:"完全競爭市場敘述何者有誤？",o:["A) 產品同質","B) 可抬高價格增利潤","C) 資訊充分","D) 廠商數眾多"],a:1,e:"完全競爭廠商只能接受市價，不能自行抬價。"},
-  {id:9,n:10,t:"完全競爭",s:"QQ米廠 LAC 最低點 $100（q=100），需求 P=5100-Q，總產量 Q 與家數 n 為？",o:["A) Q=5000, n=100","B) Q=5100, n=100","C) Q=5000, n=50","D) Q=5100, n=51"],a:2,e:"P=100 得 Q=5000；每家 100 單位，n=50。"},
-  {id:10,n:16,t:"獨占",s:"關於獨占廠商的供給行為，下列何者正確？",o:["A) MC 高於 ATC 的部分","B) MC 高於 AVC 的部分","C) ATC 上升段","D) 獨占廠商沒有供給曲線"],a:3,e:"獨占同時決定價與量，沒有固定的價量供給曲線。"},
-  {id:11,n:49,t:"賽局",s:"祝安全與非德高雙佔勾結/不勾結報酬矩陣，優勢策略為何？",o:["A) 非德高：勾結","B) 祝安全：不勾結","C) 兩家皆不勾結","D) 兩家皆無優勢策略"],a:3,e:"最佳反應會隨對手改變，兩家皆無優勢策略。"},
-  {id:12,n:65,t:"要素",s:"所得不均衡量方式何者錯誤？",o:["A) 高20%/低20%比","B) 吉尼係數","C) 吉尼越接近1越平均","D) 羅倫茲越近45度越平均"],a:2,e:"吉尼係數越接近 1 越不平均。"},
-  {id:13,n:80,t:"福利",s:"甲效用增加必然使乙效用減少，此情形為？",o:["A) 柏瑞圖最適","B) 柏瑞圖交換","C) 柏瑞圖改善","D) 柏瑞圖理想國"],a:0,e:"無法在不損及他人下提升效用，即柏瑞圖最適。"}
+{id:1,n:1,t:"完全競爭",s:"在完全競爭市場的短期均衡下，對任一廠商而言：",o:["A) 邊際收益等於短期邊際成本","B) 平均收益等於短期平均成本","C) 邊際收益等於短期總成本","D) 平均收益等於短期平均變動成本"],a:0,e:"完全競爭廠商是價格接受者，短期最大利潤條件為 MR=SMC。"},
+{id:2,n:2,t:"完全競爭",s:"假設小扁開了一家「扁帽工廠」且為完全競爭廠商，下列何者正確？",o:["A) 市場需求曲線是水平線","B) 廠商邊際收益線為負斜率","C) 市場需求曲線為負斜率","D) 邊際收益線在平均收益線下方"],a:2,e:"單一廠商需求水平，但整個產業需求曲線仍向下傾斜。"},
+{id:3,n:3,t:"完全競爭",s:"舒服牌衛生紙總成本：Q1=35,Q2=60,Q3=70,Q4=85,Q5=90,Q6=105,Q7=140。P=$20 生產幾單位利潤最高？",o:["A) 3單位","B) 6單位","C) 5單位","D) 2單位"],a:1,e:"Q=6 時 TR=120、TC=105、利潤=15；Q=7 時 MC=35>20 不划算。"},
+{id:4,n:4,t:"完全競爭",s:"完全競爭市場長期均衡下，下列何者正確？",o:["A) 賺得正經濟利潤","B) 生產在 LAC 最低點","C) P>LMC","D) 賺得負經濟利潤"],a:1,e:"自由進出使長期經濟利潤為 0，停在 LAC 最低點。"},
+{id:5,n:5,t:"完全競爭",s:"台灣豬肉市場長期供給正斜率，因口蹄疫需求下降，長期調整為何？",o:["A) 產量不變、價漲、家數減","B) 產量不變、價不變、家數減","C) 產量降、價降、家數減","D) 產量降、價不變、家數減"],a:2,e:"正斜率長期供給下需求減少，價、量、廠商數皆下降。"},
+{id:6,n:7,t:"完全競爭",s:"100家泡沫紅茶店 MC=2q+5，短期能經營下去的價格要高於多少？",o:["A) $3","B) $4","C) $2","D) $5"],a:3,e:"歇業點看 AVC 最低點，q=0 時 MC=5，故 P 須高於 $5。"},
+{id:7,n:8,t:"完全競爭",s:"完全競爭廠商邊際收益敘述何者為非？",o:["A) 為負斜率線","B) 等於市場價格","C) 為水平線","D) 等於平均收益"],a:0,e:"完全競爭面對水平需求線，MR 也是水平線。"},
+{id:8,n:9,t:"完全競爭",s:"完全競爭市場敘述何者有誤？",o:["A) 產品同質","B) 可抬高價格增利潤","C) 資訊充分","D) 廠商數眾多"],a:1,e:"完全競爭廠商只能接受市價，不能自行抬價。"},
+{id:9,n:10,t:"完全競爭",s:"QQ米廠 LAC 最低點 $100（q=100），需求 P=5100-Q，總產量 Q 與家數 n 為？",o:["A) Q=5000,n=100","B) Q=5100,n=100","C) Q=5000,n=50","D) Q=5100,n=51"],a:2,e:"P=100 得 Q=5000；每家 100 單位，n=50。"},
+{id:10,n:16,t:"獨占",s:"關於獨占廠商的供給行為，下列何者正確？",o:["A) MC 高於 ATC 的部分","B) MC 高於 AVC 的部分","C) ATC 上升段","D) 獨占廠商沒有供給曲線"],a:3,e:"獨占同時決定價與量，沒有固定的價量供給曲線。"},
+{id:11,n:49,t:"賽局",s:"祝安全與非德高雙佔勾結/不勾結報酬矩陣，優勢策略為何？",o:["A) 非德高：勾結","B) 祝安全：不勾結","C) 兩家皆不勾結","D) 兩家皆無優勢策略"],a:3,e:"最佳反應會隨對手改變，兩家皆無優勢策略。"},
+{id:12,n:65,t:"要素",s:"所得不均衡量方式何者錯誤？",o:["A) 高20%/低20%比","B) 吉尼係數","C) 吉尼越接近1越平均","D) 羅倫茲越近45度越平均"],a:2,e:"吉尼係數越接近 1 越不平均。"},
+{id:13,n:80,t:"福利",s:"甲效用增加必然使乙效用減少，此情形為？",o:["A) 柏瑞圖最適","B) 柏瑞圖交換","C) 柏瑞圖改善","D) 柏瑞圖理想國"],a:0,e:"無法在不損及他人下提升效用，即柏瑞圖最適。"}
 ];
-const picked={}, lc=+localStorage.getItem("e_lc")||0;
-localStorage.setItem("e_lc",lc+1); document.getElementById("lc").textContent=lc+1;
-const list=document.getElementById("list");
-list.innerHTML=Q.map((q,i)=>`
-  <div class="card" id="c${q.id}" data-t="${q.t}">
-    <div style="display:flex;justify-content:space-between;color:#94a3b8;font-size:.85rem">
-      <span>第${i+1}題（原#${q.n}・${q.t}）</span>
-      <button onclick="togOrig(${q.id})">原文</button>
-    </div>
-    <div class="stem">${q.s}</div>
-    <div class="orig" id="rg${q.id}">#${q.n} 正解：(${"ABCD"[q.a]}) ${q.s}</div>
-    <div class="opts">${q.o.map((t,j)=>`<button class="opt" id="o${q.id}_${j}" onclick="ans(${q.id},${j})">${t}</button>`).join("")}</div>
-    <div class="exp" id="x${q.id}"></div>
-  </div>`).join("");
+const picked={},lc=(+localStorage.getItem("e_lc")||0)+1;
+localStorage.setItem("e_lc",lc);document.getElementById("lc").textContent=lc;
+document.getElementById("list").innerHTML=Q.map((q,i)=>`
+<div class="card" id="c${q.id}">
+  <div style="display:flex;justify-content:space-between;color:#94a3b8;font-size:.85rem">
+    <span>第${i+1}題（原#${q.n}・${q.t}）</span>
+    <button onclick="togOrig(${q.id})">原文</button>
+  </div>
+  <div class="stem">${q.s}</div>
+  <div class="orig" id="rg${q.id}">#${q.n} 正解：(${"ABCD"[q.a]}) ${q.s}</div>
+  <div class="opts">${q.o.map((t,j)=>`<button class="opt" id="o${q.id}_${j}" onclick="ans(${q.id},${j})">${t}</button>`).join("")}</div>
+  <div class="exp" id="x${q.id}"></div>
+</div>`).join("");
 function togOrig(id){document.getElementById("rg"+id).classList.toggle("show")}
 function ans(id,j){
-  const q=Q.find(x=>x.id===id); picked[id]=j;
-  for(let k=0;k<4;k++){
-    const b=document.getElementById("o"+id+"_"+k);
-    b.className="opt"+(k===q.a?" ok":(k===j?" bad":""));
-  }
-  const ok=j===q.a, x=document.getElementById("x"+id);
+  const q=Q.find(x=>x.id===id);picked[id]=j;
+  for(let k=0;k<4;k++)document.getElementById("o"+id+"_"+k).className="opt"+(k===q.a?" ok":(k===j?" bad":""));
+  const ok=j===q.a,x=document.getElementById("x"+id);
   x.className="exp show";
   x.innerHTML=`<div class="${ok?"ok-t":"bad-t"}">${ok?"✓ 答對":"✕ 答錯"}｜正解：${q.o[q.a]}</div><div>詳解：${q.e}</div>`;
   upd();
@@ -94,19 +85,19 @@ function upd(){
   document.getElementById("sc").textContent=Math.min(670,c*5);
 }
 function flt(){
-  const t=topSel.value, k=kw.value.trim().toLowerCase();
+  const t=topSel.value,k=kw.value.trim().toLowerCase();
   Q.forEach(q=>{
     const el=document.getElementById("c"+q.id);
     const bad=picked[q.id]!==undefined&&picked[q.id]!==q.a;
     let show=true;
-    if(t==="WRONG")show=bad; else if(t!=="ALL")show=q.t===t;
+    if(t==="WRONG")show=bad;else if(t!=="ALL")show=q.t===t;
     if(show&&k)show=el.textContent.toLowerCase().includes(k);
     el.style.display=show?"":"none";
   });
 }
 function saveHist(){
-  let c=0; Q.forEach(q=>{if(picked[q.id]===q.a)c++;});
-  const s=Math.min(670,c*5), h=JSON.parse(localStorage.getItem("e_h")||"[]");
+  let c=0;Q.forEach(q=>{if(picked[q.id]===q.a)c++;});
+  const s=Math.min(670,c*5),h=JSON.parse(localStorage.getItem("e_h")||"[]");
   h.unshift({t:new Date().toLocaleString("zh-TW"),s,c});
   localStorage.setItem("e_h",JSON.stringify(h));
   alert(`得分 ${s}/670（答對 ${c} 題）｜${s>=469?"及格":"未及格"}`);
@@ -117,10 +108,7 @@ function showHist(){
 }
 function resetAll(){
   for(const k in picked)delete picked[k];
-  Q.forEach(q=>{
-    for(let k=0;k<4;k++)document.getElementById("o"+q.id+"_"+k).className="opt";
-    document.getElementById("x"+q.id).className="exp";
-  });
+  Q.forEach(q=>{for(let k=0;k<4;k++)document.getElementById("o"+q.id+"_"+k).className="opt";document.getElementById("x"+q.id).className="exp";});
   upd();
 }
 </script>
